@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+   <pre style="word-wrap: break-word; white-space: pre-wrap;">
+package shiti;
+
+import java.util.*;
+
+
+class Employee{
+	private int Id;
+	private String name; // 学员姓名
+	private String sex; // 学员性别
+	public int getId() {
+		return Id;
+	}
+	public void setId(int id) {
+		Id = id;
+	}
+	public String getName() {
+		return name;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public String getSex() {
+		return sex;
+	}
+	public void setSex(String sex) {
+		this.sex = sex;
+	}
+	public Employee(int id, String name, String sex) {
+		Id = id;
+		this.name = name;
+		this.sex = sex;
+	}
+	/**
+	 * 
+	 */
+	public Employee() {
+		// TODO Auto-generated constructor stub
+	}
+	
+}
+public class EmList {
+	public static void main(String[] args) {
+		Employee em1 = new Employee(25001,"王七","男");
+		Employee em2 = new Employee(25002,"杨一","女");
+		Employee em3 = new Employee(25003,"高五","男");
+		HashMap<Integer, Employee> map = new HashMap<Integer, Employee>(); 
+		map.put(em1.getId(), em1);
+		map.put(em2.getId(), em2);
+		map.put(em3.getId(), em3);
+		Set<Integer> ks = map.keySet();
+		Iterator<Integer> it = ks.iterator();  // 迭代键的集合
+		while (it.hasNext()) {
+			int key = it.next();
+			Employee value = map.get(key);  // 获取每个键所对应的值
+			if("男".equals(value.getSex())){
+			System.out.println(key + value.getName()+value.getSex());
+			}
+		}
+		}
+}
+</pre>
+
+</body>
+
+</html>
